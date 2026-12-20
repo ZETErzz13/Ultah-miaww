@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun ke-16, Echa Phantomhive · 21 Desember 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #090e1a;
+      --bg-navy: #111b2e;
+      --bg-plum: #1d1e38;
+      --gold: #e2b86d;
+      --gold-light: #f6e3ba;
+      --amber: #f29d63;
+      --blue-glow: #55c4ff;
+      --blue-soft: #9edbff;
+      --parchment: #f8f2e6;
+      --parchment-2: #ede1c9;
+      --ink: #222938;
+      --text-light: #f3efe8;
+      --text-muted: #b8c2d2;
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --shadow-lg: 0 26px 64px rgba(4, 7, 16, 0.62);
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg-deep); }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 50% -8%, rgba(44, 88, 120, 0.36), transparent 52%),
+        radial-gradient(circle at 12% 38%, rgba(88, 56, 98, 0.22), transparent 44%),
+        radial-gradient(circle at 86% 74%, rgba(242, 157, 99, 0.14), transparent 45%),
+        linear-gradient(180deg, #090e1a 0%, #0f192b 44%, #1b1e36 74%, #281e30 100%);
+    }
+
+    body.locked { overflow: hidden; }
+
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      width: min(1020px, 92%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================= INTRO AMPLOP ================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(ellipse at 50% 34%, rgba(242, 178, 108, 0.2), transparent 46%),
+        radial-gradient(ellipse at 50% 52%, rgba(30, 68, 98, 0.56), rgba(7, 11, 20, 0.97) 74%);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .overlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .arch-glow {
+      position: absolute;
+      width: min(430px, 86vw);
+      height: min(600px, 86vh);
+      border-radius: 220px 220px 14px 14px;
+      border: 1px solid rgba(226, 184, 109, 0.22);
+      background: radial-gradient(circle at 50% 32%, rgba(248, 212, 148, 0.16), rgba(18, 36, 58, 0.14) 58%, transparent 80%);
+      pointer-events: none;
+      box-shadow: inset 0 0 70px rgba(85, 196, 255, 0.08);
+    }
+
+    .env-stage {
+      position: relative;
+      width: min(450px, 100%);
+      text-align: center;
+      animation: floatSoft 5.4s ease-in-out infinite;
+    }
+
+    .env-card {
+      position: relative;
+      overflow: hidden;
+      padding: 46px 26px 34px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #17263f 0%, #0f192b 65%, #0c1423 100%);
+      border: 1px solid rgba(226, 184, 109, 0.48);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.68),
+        inset 0 0 0 7px rgba(14, 24, 41, 0.9),
+        inset 0 0 0 8px rgba(226, 184, 109, 0.22);
+      transition: transform 0.65s ease, opacity 0.65s ease;
+    }
+
+    .env-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 112px;
+      background: linear-gradient(180deg, rgba(28, 46, 74, 0.95), rgba(14, 24, 41, 0.2));
+      clip-path: polygon(0 0, 100% 0, 50% 88%);
+      border-bottom: 1px solid rgba(226, 184, 109, 0.25);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .overlay.is-opening .env-card::before { transform: rotateX(160deg); }
+    .overlay.is-opening .env-card { transform: translateY(-22px) scale(0.96); opacity: 0; }
+
+    .env-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-top: 44px;
+    }
+    .env-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 6vw, 2.5rem);
+      font-weight: 600;
+      color: #fff;
+      margin: 8px 0 2px;
+      line-height: 1.15;
+      text-shadow: 0 2px 16px rgba(85, 196, 255, 0.28);
+    }
+    .env-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--blue-soft);
+      margin-bottom: 4px;
+    }
+    .env-date {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .wax-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2px solid rgba(246, 227, 186, 0.72);
+      background: radial-gradient(circle at 34% 30%, #d55a5a 0%, #8f222a 58%, #531016 100%);
+      color: var(--gold-light);
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 2px 6px rgba(255, 225, 200, 0.35);
+      transition: transform 0.26s ease, box-shadow 0.26s ease;
+    }
+    .wax-btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 14px 34px rgba(85, 196, 255, 0.28), 0 0 24px rgba(226, 184, 109, 0.35);
+    }
+    .wax-hint {
+      margin-top: 13px;
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .env-from {
+      margin-top: 18px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.04rem;
+      color: #cfe0f2;
+    }
+
+    /* ================= TOPBAR ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 14, 26, 0.76);
+      border-bottom: 1px solid rgba(226, 184, 109, 0.2);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(85, 196, 255, 0.45);
+      background: radial-gradient(circle, rgba(85, 196, 255, 0.24), rgba(16, 28, 48, 0.85));
+      flex-shrink: 0;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(226, 184, 109, 0.36);
+      background: rgba(18, 30, 50, 0.76);
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover {
+      background: rgba(28, 48, 76, 0.94);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #d7ae63 0%, #f4daa4 50%, #cc9a4c 100%);
+      border-color: transparent;
+      color: #171c28;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #e3bc72 0%, #fbe6b9 50%, #d8a758 100%);
+      box-shadow: 0 8px 24px rgba(226, 184, 109, 0.32);
+    }
+    .btn-sunset {
+      background: linear-gradient(135deg, #d97a54 0%, #f2a96b 55%, #e2866b 100%);
+      border-color: transparent;
+      color: #1d1624;
+      font-weight: 600;
+    }
+    .btn-sunset:hover { box-shadow: 0 8px 24px rgba(242, 157, 99, 0.34); }
+    .btn-blue {
+      border-color: rgba(85, 196, 255, 0.45);
+      background: rgba(20, 52, 82, 0.78);
+      color: #daf3ff;
+    }
+    .btn-blue:hover { border-color: var(--blue-glow); background: rgba(30, 74, 114, 0.92); }
+    .btn-sm { padding: 7px 13px; font-size: 0.77rem; }
+
+    /* ================= HERO ================= */
+    .hero { padding: clamp(58px, 10vw, 104px) 0 clamp(44px, 7vw, 66px); text-align: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(85, 196, 255, 0.4);
+      background: rgba(18, 38, 62, 0.65);
+      color: var(--blue-soft);
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2rem, 5.8vw, 3.8rem);
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      color: #fff;
+      text-shadow: 0 4px 28px rgba(85, 196, 255, 0.2);
+    }
+    .hero h1 .accent {
+      display: block;
+      margin-top: 4px;
+      background: linear-gradient(95deg, #f6e3ba 0%, #f2b47c 48%, #8fd4ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-tag {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--blue-soft);
+      margin: 8px 0 18px;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      max-width: 280px;
+      margin: 0 auto 24px;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(226, 184, 109, 0.65), transparent);
+    }
+    .hero-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.16rem, 2.8vw, 1.48rem);
+      color: #d8e2ef;
+      max-width: 620px;
+      margin: 0 auto 28px;
+      line-height: 1.55;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; }
+
+    /* ================= SECTION ================= */
+    .section { padding: clamp(40px, 6vw, 68px) 0; }
+    .sec-head { text-align: center; margin-bottom: 30px; }
+    .sec-kicker {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--blue-soft);
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .sec-desc { max-width: 590px; margin: 0 auto; color: var(--text-muted); font-size: 0.94rem; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* ================= SURAT PERKAMEN ================= */
+    .letter-card {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(30px, 5vw, 52px) clamp(22px, 5vw, 54px);
+      border-radius: var(--radius-lg);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.65), transparent 44%),
+        radial-gradient(circle at 88% 92%, rgba(214, 178, 126, 0.32), transparent 48%),
+        linear-gradient(160deg, var(--parchment) 0%, var(--parchment-2) 100%);
+      border: 1px solid rgba(201, 160, 88, 0.65);
+      box-shadow:
+        var(--shadow-lg),
+        inset 0 0 0 10px rgba(248, 242, 230, 0.65),
+        inset 0 0 0 11px rgba(182, 142, 74, 0.36);
+    }
+    .corner { position: absolute; width: 26px; height: 26px; border: solid rgba(164, 124, 58, 0.55); pointer-events: none; }
+    .corner.tl { top: 18px; left: 18px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+    .corner.tr { top: 18px; right: 18px; border-width: 2px 2px 0 0; border-radius: 0 4px 0 0; }
+    .corner.bl { bottom: 18px; left: 18px; border-width: 0 0 2px 2px; border-radius: 0 0 0 4px; }
+    .corner.br { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+
+    .letter-crest { text-align: center; margin-bottom: 12px; }
+    .letter-meta {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 0.71rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #826230;
+      margin-bottom: 20px;
+    }
+    .letter-hello {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.4vw, 1.95rem);
+      font-weight: 600;
+      color: #1b2333;
+      margin-bottom: 16px;
+    }
+    .letter-body {
+      font-family: var(--font-serif);
+      font-size: clamp(1.16rem, 2.3vw, 1.3rem);
+      line-height: 1.78;
+      color: #2b3242;
+      white-space: pre-line;
+    }
+    .letter-sign {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(130, 98, 48, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .sign-name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #1b2d4a;
+      margin-top: 2px;
+    }
+    .stamp {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #2b6e9c;
+      background: rgba(85, 196, 255, 0.14);
+      color: #1b567e;
+      font-family: var(--font-display);
+      font-size: 0.71rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: scale(0.86) rotate(-4deg);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .stamp.is-saved { opacity: 1; transform: scale(1) rotate(-2deg); }
+    .letter-ps {
+      margin-top: 16px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.03rem;
+      color: #5d513e;
+    }
+    .letter-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+    /* ================= FLIP CARDS ================= */
+    .cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 640px) { .cards-grid { grid-template-columns: 1fr; } }
+
+    .flip-card {
+      perspective: 1100px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      width: 100%;
+      height: 186px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid rgba(226, 184, 109, 0.32);
+      box-shadow: 0 14px 32px rgba(3, 6, 14, 0.42);
+    }
+    .flip-front {
+      gap: 6px;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(85, 196, 255, 0.14), transparent 55%),
+        linear-gradient(145deg, #16253e 0%, #0e1829 100%);
+    }
+    .flip-num { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.22em; color: var(--blue-soft); text-transform: uppercase; }
+    .flip-title { font-family: var(--font-display); font-size: 1.12rem; color: var(--gold-light); letter-spacing: 0.04em; }
+    .flip-hint { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+    .flip-back {
+      transform: rotateY(180deg);
+      border-color: rgba(242, 157, 99, 0.45);
+      background: linear-gradient(145deg, #22233f 0%, #152138 100%);
+    }
+    .flip-back p { font-family: var(--font-serif); font-size: 1.16rem; line-height: 1.52; color: #f5f0e8; }
+
+    .empty-slot {
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(226, 184, 109, 0.42);
+      background: rgba(16, 22, 39, 0.56);
+      text-align: center;
+    }
+    .empty-slot .slot-tag {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .empty-slot p { font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: #dce4f0; }
+
+    /* ================= SUNSET SCENE ================= */
+    .scene-shell {
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      background: linear-gradient(160deg, rgba(32, 30, 56, 0.9), rgba(14, 18, 34, 0.95));
+      border: 1px solid rgba(242, 175, 118, 0.36);
+      box-shadow: var(--shadow-lg);
+    }
+    .canvas-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(242, 175, 118, 0.28);
+      background: #1a1830;
+    }
+    #sunsetCanvas { display: block; width: 100%; height: auto; cursor: pointer; touch-action: manipulation; }
+
+    .scene-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 6px 2px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .scene-controls { margin-top: 10px; display: flex; flex-direction: column; gap: 11px; }
+    .slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(10, 14, 26, 0.62);
+      border: 1px solid rgba(226, 184, 109, 0.2);
+    }
+    .slider-row label {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      min-width: 132px;
+    }
+    .slider-row input[type="range"] { flex: 1; min-width: 150px; accent-color: #f2a266; cursor: pointer; }
+    .slider-val { font-size: 0.8rem; color: #ffcf9e; min-width: 88px; text-align: right; font-weight: 500; }
+    .ctrl-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+    /* ================= FOOTER ================= */
+    footer { padding: 38px 0 50px; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+    .footer-line { font-family: var(--font-serif); font-size: 1.15rem; color: var(--gold-light); margin-bottom: 4px; }
+
+    /* ================= MODAL ================= */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(4, 7, 14, 0.78);
+      backdrop-filter: blur(6px);
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .modal-bg.is-open { opacity: 1; visibility: visible; }
+    .modal-box {
+      width: min(510px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      background: linear-gradient(165deg, #19253d 0%, #0e1628 100%);
+      border: 1px solid rgba(226, 184, 109, 0.42);
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-head h3 { font-family: var(--font-display); font-size: 1.1rem; color: var(--gold-light); letter-spacing: 0.06em; }
+    .close-btn {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(226, 184, 109, 0.32);
+      background: transparent;
+      color: var(--text-light);
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 11px; }
+    .field label { font-size: 0.76rem; color: var(--blue-soft); letter-spacing: 0.06em; text-transform: uppercase; }
+    .field input, .field textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(226, 184, 109, 0.3);
+      background: rgba(8, 13, 23, 0.88);
+      color: var(--text-light);
+      padding: 9px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+    .field textarea { min-height: 145px; resize: vertical; line-height: 1.55; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--blue-glow); }
+    .modal-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; margin-top: 8px; }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      z-index: 120;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(16, 28, 46, 0.95);
+      border: 1px solid rgba(85, 196, 255, 0.5);
+      color: #eaf7ff;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @media (max-width: 520px) {
+      .brand-sub { display: none; }
+      .letter-card { padding: 26px 18px; }
+      .scene-shell { padding: 9px; }
+    }
+  </style>
+</head>
+<body class="locked">
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Amplop Pembuka Bersegel Lilin -->
+  <div id="envelopeOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Amplop Ucapan Ulang Tahun">
+    <div class="arch-glow" aria-hidden="true"></div>
+    <div class="env-stage">
+      <div class="env-card">
+        <p class="env-eyebrow">Surat Kecil Untuk</p>
+        <h2 id="envRecipient" class="env-name">Echa Phantomhive</h2>
+        <p id="envTag" class="env-sub">my mine</p>
+        <p id="envDate" class="env-date">21 Desember 2026 · Ulang Tahun ke-16</p>
+        <button id="openEnvelopeBtn" class="wax-btn" type="button" aria-label="Buka segel surat">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none" aria-hidden="true">
+            <path d="M32 29C27 17 12 10 8 20c-3 8 6 18 19 15-9 6-14 15-7 19 6 3 11-5 12-16 1 11 6 19 12 16 7-4 2-13-7-19 13 3 22-7 19-15-4-10-19-3-24 9z" fill="currentColor" opacity="0.95"/>
+            <path d="M32 18v30" stroke="#531016" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <p class="wax-hint">Sentuh segel untuk membuka</p>
+        <p class="env-from">From <span id="envSender">Razon</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigasi Atas -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#beranda" class="brand">
+        <span class="brand-dot" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="14" height="14" fill="#7fd3ff">
+            <path d="M16 14C13 8 6 5 4 10c-1 4 3 9 10 7-5 3-7 8-4 10 3 2 5-2 6-8 1 6 3 10 6 8 3-2 1-7-4-10 7 2 11-3 10-7-2-5-9-2-12 4z"/>
+          </svg>
+        </span>
+        <span id="navBrand">Echa Phantomhive</span>
+        <span class="brand-sub" style="opacity:.65;">· 21 Des</span>
+      </a>
+      <div class="nav-actions">
+        <button id="replayEnvelopeBtn" class="btn btn-sm" type="button">Amplop</button>
+        <button id="openEditBtn" class="btn btn-sm btn-primary" type="button">Sesuaikan</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container reveal is-visible">
+        <div class="pill"><span id="heroDate">21 Desember 2026</span> · <span id="heroAge">16 Tahun</span></div>
+        <h1>
+          Selamat Ulang Tahun,
+          <span id="heroName" class="accent">Echa Phantomhive</span>
+        </h1>
+        <p id="heroTag" class="hero-tag">untuk my mine — dari Razon</p>
+        <div class="divider" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="18" height="18" fill="#55c4ff">
+            <path d="M16 14C13 8 6 5 4 10c-1 4 3 9 10 7-5 3-7 8-4 10 3 2 5-2 6-8 1 6 3 10 6 8 3-2 1-7-4-10 7 2 11-3 10-7-2-5-9-2-12 4z"/>
+          </svg>
+        </div>
+        <p class="hero-sub">
+          Halaman kecil ini dibuat sederhana dan tulus untuk merayakan usiamu yang ke-16 — tempat manis berisi doa, cerita tanpa foto, dan senja hangat hanya berdua.
+        </p>
+        <div class="hero-cta">
+          <a href="#surat" class="btn btn-primary">Baca Surat</a>
+          <a href="#senja" class="btn btn-sunset">Lihat Matahari Terbenam</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Surat Utama -->
+    <section id="surat" class="section">
+      <div class="container reveal">
+        <div class="sec-head">
+          <p class="sec-kicker">Surat Utama</p>
+          <h2 class="sec-title">Untukmu di Hari yang Istimewa</h2>
+          <p class="sec-desc">Ditulis apa adanya, hangat, dan tulus khusus untuk hari ulang tahunmu.</p>
+        </div>
+
+        <article class="letter-card">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+
+          <div class="letter-crest" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="38" height="38">
+              <path d="M32 29C27 17 12 10 8 20c-3 8 6 18 19 15-9 6-14 15-7 19 6 3 11-5 12-16 1 11 6 19 12 16 7-4 2-13-7-19 13 3 22-7 19-15-4-10-19-3-24 9z" fill="#186096"/>
+              <path d="M32 29C28 20 17 15 13 21c-2 5 5 12 14 11M32 29C36 20 47 15 51 21c2 5-5 12-14 11" fill="#55c4ff" opacity="0.88"/>
+              <path d="M32 18v30" stroke="#182230" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p id="letterMeta" class="letter-meta">21 Desember 2026 · Ulang Tahun ke-16</p>
+          <h3 class="letter-hello">Untuk <span id="letterName">Echa Phantomhive</span>,</h3>
+          <div id="letterBody" class="letter-body"></div>
+
+          <div class="letter-sign">
+            <div style="font-family:var(--font-serif);font-size:1.18rem;color:#2b3242;">
+              Selalu tulus dari,
+              <span id="letterSender" class="sign-name">Razon</span>
+            </div>
+            <span id="heartStamp" class="stamp">Tersimpan di Hati</span>
+          </div>
+          <p class="letter-ps">P.S. Meski arsip foto mabar dulu sudah hilang, halaman ini akan selalu siap jadi pengingat manis di setiap senja yang baru.</p>
+        </article>
+
+        <div class="letter-actions">
+          <button id="saveHeartBtn" class="btn btn-primary" type="button">Simpan di Hati</button>
+          <button id="copyLetterBtn" class="btn" type="button">Salin Ucapan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Kartu Kenangan -->
+    <section id="kenangan" class="section">
+      <div class="container reveal">
+        <div class="sec-head">
+          <p class="sec-kicker">Kepingan Kecil</p>
+          <h2 class="sec-title">Arsip Tanpa Foto yang Tetap Utuh</h2>
+          <p class="sec-desc">Ketuk setiap kartu untuk membuka pesan di baliknya.</p>
+        </div>
+
+        <div class="cards-grid">
+          <button type="button" class="flip-card">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <span class="flip-num">Kartu I</span>
+                <span class="flip-title">Arsip yang Hilang</span>
+                <span class="flip-hint">Ketuk untuk membuka</span>
+              </div>
+              <div class="flip-face flip-back">
+                <p>Foto mabar kita dulu boleh saja hilang semua, tapi cerita seru dan tawa yang lewat bareng kamu nggak pernah ikut hilang dari ingatan.</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="flip-card">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <span class="flip-num">Kartu II</span>
+                <span class="flip-title">Obrolan Sederhana</span>
+                <span class="flip-hint">Ketuk untuk membuka</span>
+              </div>
+              <div class="flip-face flip-back">
+                <p>Sapaan singkat di sela hari sekolah atau cerita ringan sebelum sore selalu punya cara manis bikin hari terasa lebih tenang.</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="flip-card">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <span class="flip-num">Kartu III</span>
+                <span class="flip-title">Langkah di Usia <span id="cardAge">16</span></span>
+                <span class="flip-hint">Ketuk untuk membuka</span>
+              </div>
+              <div class="flip-face flip-back">
+                <p>Selamat menyambut masa SMA yang seru. Nggak perlu terburu-buru jadi sempurna — semoga kamu selalu sehat, kuat, dan banyak alasan buat tersenyum.</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="flip-card">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <span class="flip-num">Kartu IV</span>
+                <span class="flip-title">My Kisah, My Mine</span>
+                <span class="flip-hint">Ketuk untuk membuka</span>
+              </div>
+              <div class="flip-face flip-back">
+                <p>Terima kasih sudah jadi bagian paling indah di ceritaku. Semoga setiap matahari terbenam terasa hangat dan selalu damai buatmu.</p>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="empty-slot">
+          <p class="slot-tag">Slot Foto Baru · Edisi 2026</p>
+          <p>Bingkai ini sengaja disiapkan kosong untuk kenangan baru yang nanti bisa disimpan bersama.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adegan Penutup: Matahari Terbenam Berdua -->
+    <section id="senja" class="section">
+      <div class="container reveal">
+        <div class="sec-head">
+          <p class="sec-kicker">Adegan Penutup · Hanya Berdua</p>
+          <h2 class="sec-title">Menatap Matahari Terbenam Bersama</h2>
+          <p class="sec-desc">
+            Ciel Phantomhive dan karakter Minecraft milik <span id="sceneSender">Razon</span> duduk berdampingan menikmati senja ulang tahun ke-<span id="sceneAge">16</span> <span id="sceneRecipient">Echa Phantomhive</span>. Ketuk langit kanvas untuk melepaskan kupu-kupu biru.
+          </p>
+        </div>
+
+        <div class="scene-shell">
+          <div class="canvas-wrap">
+            <canvas id="sunsetCanvas" width="960" height="540" aria-label="Animasi Ciel Phantomhive dan karakter Minecraft Razon duduk bersama saat matahari terbenam"></canvas>
+          </div>
+
+          <div class="scene-caption">
+            <span>Ciel Phantomhive × Karakter Minecraft <span id="capSender">Razon</span></span>
+            <span>Ketuk kanvas untuk memanggil kupu-kupu biru</span>
+          </div>
+
+          <div class="scene-controls">
+            <div class="slider-row">
+              <label for="sunsetSlider">Suasana Senja</label>
+              <input id="sunsetSlider" type="range" min="0" max="100" value="54" />
+              <span id="sunsetLabel" class="slider-val">Senja Emas</span>
+            </div>
+            <div class="ctrl-row">
+              <button id="toggleHatBtn" class="btn btn-sm btn-blue" type="button">Lepas Topi Ciel</button>
+              <button id="toggleWaveBtn" class="btn btn-sm" type="button">Lambaikan Tangan</button>
+              <button id="spawnButterfliesBtn" class="btn btn-sm" type="button">Kupu-Kupu Biru</button>
+              <button id="downloadPngBtn" class="btn btn-sm btn-sunset" type="button">Simpan Kenangan (PNG)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="footer-line">Selamat Ulang Tahun ke-<span id="footAge">16</span>, <span id="footRecipient">Echa Phantomhive</span></p>
+      <p><span id="footDate">21 Desember 2026</span> · Dibuat dengan tulus oleh <span id="footSender">Razon</span></p>
+    </div>
+  </footer>
+
+  <!-- Modal Sesuaikan -->
+  <div id="editModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="editTitle">Sesuaikan Ucapan</h3>
+        <button id="closeEditBtn" class="close-btn" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="editForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="inpRecipient">Nama Penerima</label>
+            <input id="inpRecipient" type="text" required />
+          </div>
+          <div class="field">
+            <label for="inpSender">Nama Pengirim</label>
+            <input id="inpSender" type="text" required />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="inpAge">Usia</label>
+            <input id="inpAge" type="number" min="1" max="120" required />
+          </div>
+          <div class="field">
+            <label for="inpDate">Tanggal</label>
+            <input id="inpDate" type="text" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="inpTag">Sapaan Singkat</label>
+          <input id="inpTag" type="text" />
+        </div>
+        <div class="field">
+          <label for="inpLetter">Isi Surat</label>
+          <textarea id="inpLetter" required></textarea>
+        </div>
+        <div class="modal-foot">
+          <button id="resetDefaultBtn" class="btn btn-sm" type="button">Reset Default</button>
+          <button class="btn btn-sm btn-primary" type="submit">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'phantomhive_echa_v4_sunset';
+      const DEFAULT_DATA = {
+        recipient: 'Echa Phantomhive',
+        sender: 'Razon',
+        age: 16,
+        date: '21 Desember 2026',
+        tag: 'my mine',
+        letter:
+          'Selamat ulang tahun yang ke-16, Echa.\n\n' +
+          'Di hari yang spesial ini, aku cuma pengin bilang terima kasih karena sudah hadir dan jadi bagian yang hangat di hariku — my kisah, my mine. ' +
+          'Walau foto-foto mabar kita dulu sempat hilang semua, cerita seru dan tawa kecil yang pernah lewat nggak pernah ikut hilang.\n\n' +
+          'Di usia 16 dan awal masa SMA ini, semoga kamu selalu dikelilingi kesehatan, langkah yang ringan, hati yang tenang, dan banyak alasan sederhana buat tersenyum. ' +
+          'Nggak perlu memaksakan diri jadi sempurna — cukup jadi dirimu sendiri yang selalu manis apa adanya.\n\n' +
+          'Semoga setiap matahari terbenam yang kamu lihat mulai hari ini membawa rasa damai dan harapan baik untuk hari esok.'
+      };
+
+      const loadData = () => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? { ...DEFAULT_DATA, ...JSON.parse(raw) } : { ...DEFAULT_DATA };
+        } catch {
+          return { ...DEFAULT_DATA };
+        }
+      };
+
+      let profile = loadData();
+      let hasHat = true;
+      let isWaving = false;
+      let sunsetVal = 0.54; // 0 = sore emas, 0.54 = senja emas, 1 = senja ungu malam
+
+      const $ = (id) => document.getElementById(id);
+
+      let toastTimer;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-show'), 2600);
+      }
+
+      function applyProfile() {
+        document.title = `Selamat Ulang Tahun ke-${profile.age}, ${profile.recipient} · ${profile.date}`;
+        $('envRecipient').textContent = profile.recipient;
+        $('envTag').textContent = profile.tag || 'untukmu';
+        $('envDate').textContent = `${profile.date} · Ulang Tahun ke-${profile.age}`;
+        $('envSender').textContent = profile.sender;
+        $('navBrand').textContent = profile.recipient;
+        $('heroDate').textContent = profile.date;
+        $('heroAge').textContent = `${profile.age} Tahun`;
+        $('heroName').textContent = profile.recipient;
+        $('heroTag').textContent = `untuk ${profile.tag || 'kamu'} — from ${profile.sender}`;
+        $('letterMeta').textContent = `${profile.date} · Ulang Tahun ke-${profile.age}`;
+        $('letterName').textContent = profile.recipient;
+        $('letterBody').textContent = profile.letter;
+        $('letterSender').textContent = profile.sender;
+        $('cardAge').textContent = profile.age;
+        $('sceneRecipient').textContent = profile.recipient;
+        $('sceneSender').textContent = profile.sender;
+        $('sceneAge').textContent = profile.age;
+        $('capSender').textContent = profile.sender;
+        $('footRecipient').textContent = profile.recipient;
+        $('footSender').textContent = profile.sender;
+        $('footAge').textContent = profile.age;
+        $('footDate').textContent = profile.date;
+      }
+
+      applyProfile();
+
+      /* ================= INTERAKSI HALAMAN ================= */
+      const overlay = $('envelopeOverlay');
+      $('openEnvelopeBtn').addEventListener('click', () => {
+        overlay.classList.add('is-opening');
+        spawnAmbientBurst(18);
+        setTimeout(() => {
+          overlay.classList.add('is-hidden');
+          document.body.classList.remove('locked');
+        }, 560);
+      });
+
+      $('replayEnvelopeBtn').addEventListener('click', () => {
+        overlay.classList.remove('is-hidden', 'is-opening');
+        document.body.classList.add('locked');
+      });
+
+      $('saveHeartBtn').addEventListener('click', () => {
+        $('heartStamp').classList.add('is-saved');
+        spawnAmbientBurst(14);
+        showToast('Ucapan sudah tersimpan di hati.');
+      });
+
+      $('copyLetterBtn').addEventListener('click', async () => {
+        const text = `Untuk ${profile.recipient} (${profile.date} · ${profile.age} Tahun)\n\n${profile.letter}\n\n— ${profile.sender}`;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Surat ucapan berhasil disalin.');
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Surat ucapan berhasil disalin.');
+        }
+      });
+
+      document.querySelectorAll('.flip-card').forEach((card) => {
+        card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+      });
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach((el) => obs.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Modal Sesuaikan
+      const modal = $('editModal');
+      function openModal() {
+        $('inpRecipient').value = profile.recipient;
+        $('inpSender').value = profile.sender;
+        $('inpAge').value = profile.age;
+        $('inpDate').value = profile.date;
+        $('inpTag').value = profile.tag || '';
+        $('inpLetter').value = profile.letter;
+        modal.classList.add('is-open');
+      }
+      function closeModal() { modal.classList.remove('is-open'); }
+      $('openEditBtn').addEventListener('click', openModal);
+      $('closeEditBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      $('editForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        profile = {
+          recipient: $('inpRecipient').value.trim() || DEFAULT_DATA.recipient,
+          sender: $('inpSender').value.trim() || DEFAULT_DATA.sender,
+          age: Number($('inpAge').value) || DEFAULT_DATA.age,
+          date: $('inpDate').value.trim() || DEFAULT_DATA.date,
+          tag: $('inpTag').value.trim(),
+          letter: $('inpLetter').value.trim() || DEFAULT_DATA.letter
+        };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(profile)); } catch {}
+        applyProfile();
+        closeModal();
+        showToast('Perubahan disimpan.');
+      });
+
+      $('resetDefaultBtn').addEventListener('click', () => {
+        profile = { ...DEFAULT_DATA };
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        applyProfile();
+        openModal();
+        showToast('Dikembalikan ke default.');
+      });
+
+      /* ================= HELPER WARNA & BENTUK ================= */
+      const lerp = (a, b, t) => a + (b - a) * t;
+      function hexToRgb(h) {
+        const n = parseInt(h.slice(1), 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
+      function lerpColor(a, b, t) {
+        const c1 = hexToRgb(a), c2 = hexToRgb(b);
+        return `rgb(${Math.round(lerp(c1[0], c2[0], t))},${Math.round(lerp(c1[1], c2[1], t))},${Math.round(lerp(c1[2], c2[2], t))})`;
+      }
+      function lerpStops(colors, t) {
+        const clamped = Math.max(0, Math.min(1, t));
+        const pos = clamped * (colors.length - 1);
+        const i = Math.min(colors.length - 2, Math.floor(pos));
+        return lerpColor(colors[i], colors[i + 1], pos - i);
+      }
+      function rRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      /* ================= KUPU-KUPU BIRU HELPER ================= */
+      function drawBlueButterfly(ctx, x, y, scale, flap, tilt, alpha = 1) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(tilt);
+        ctx.scale(scale, scale);
+        ctx.globalAlpha = alpha;
+        const wf = Math.max(0.22, Math.abs(Math.cos(flap)));
+        // Sayap kiri & kanan dengan gradasi hitam-biru ala Phantomhive
+        for (const dir of [-1, 1]) {
+          ctx.save();
+          ctx.scale(dir * wf, 1);
+          // Sayap atas
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(6, -15, 22, -16, 20, -4);
+          ctx.bezierCurveTo(18, 2, 7, 3, 0, 2);
+          ctx.closePath();
+          ctx.fillStyle = '#0e1726';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(2, -1);
+          ctx.bezierCurveTo(7, -11, 16, -11, 15, -3);
+          ctx.bezierCurveTo(14, 0, 6, 1, 2, 0);
+          ctx.closePath();
+          ctx.fillStyle = '#48beff';
+          ctx.fill();
+          // Sayap bawah
+          ctx.beginPath();
+          ctx.moveTo(0, 2);
+          ctx.bezierCurveTo(8, 3, 15, 11, 9, 16);
+          ctx.bezierCurveTo(5, 18, 2, 10, 0, 6);
+          ctx.closePath();
+          ctx.fillStyle = '#0e1726';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(2, 4);
+          ctx.bezierCurveTo(7, 5, 11, 10, 7, 12);
+          ctx.bezierCurveTo(5, 13, 3, 8, 2, 5);
+          ctx.closePath();
+          ctx.fillStyle = '#73d3ff';
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.fillStyle = '#0b111d';
+        ctx.fillRect(-1.2, -5, 2.4, 14);
+        ctx.restore();
+      }
+
+      /* ================= AMBIENT BACKGROUND ================= */
+      const ambCanvas = $('ambientCanvas');
+      const ambCtx = ambCanvas.getContext('2d');
+      let ambW = 0, ambH = 0;
+      const ambFlies = [];
+
+      function resizeAmbient() {
+        ambW = ambCanvas.width = window.innerWidth;
+        ambH = ambCanvas.height = window.innerHeight;
+      }
+      resizeAmbient();
+      window.addEventListener('resize', resizeAmbient);
+
+      for (let i = 0; i < 16; i++) {
+        ambFlies.push({
+          x: Math.random() * ambW,
+          y: Math.random() * ambH,
+          vy: -0.25 - Math.random() * 0.45,
+          vx: (Math.random() - 0.5) * 0.35,
+          s: 0.36 + Math.random() * 0.42,
+          phase: Math.random() * Math.PI * 2,
+          isButter: i % 3 === 0
+        });
+      }
+
+      function spawnAmbientBurst(count) {
+        for (let i = 0; i < count; i++) {
+          ambFlies.push({
+            x: ambW * 0.5 + (Math.random() - 0.5) * 140,
+            y: ambH * 0.5 + (Math.random() - 0.5) * 80,
+            vy: -1.2 - Math.random() * 1.8,
+            vx: (Math.random() - 0.5) * 2.4,
+            s: 0.45 + Math.random() * 0.5,
+            phase: Math.random() * Math.PI * 2,
+            isButter: true,
+            burst: true,
+            life: 1
+          });
+        }
+      }
+
+      /* ================= KANVAS MATAHARI TERBENAM ================= */
+      const canvas = $('sunsetCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const HY = 338;
+
+      const stars = Array.from({ length: 78 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * (HY - 30),
+        r: 0.7 + Math.random() * 1.5,
+        p: Math.random() * Math.PI * 2
+      }));
+
+      const clouds = [
+        { x: 110, y: 112, w: 190, h: 30, sp: 0.08 },
+        { x: 430, y: 84, w: 220, h: 34, sp: 0.06 },
+        { x: 740, y: 132, w: 205, h: 28, sp: 0.075 },
+        { x: 250, y: 192, w: 165, h: 24, sp: 0.055 },
+        { x: 640, y: 204, w: 175, h: 22, sp: 0.05 }
+      ];
+
+      const fireflies = Array.from({ length: 24 }, () => ({
+        x: Math.random() * W,
+        y: HY + 12 + Math.random() * (H - HY - 26),
+        r: 1.4 + Math.random() * 2.1,
+        p: Math.random() * Math.PI * 2,
+        sp: 0.2 + Math.random() * 0.35
+      }));
+
+      const sceneButterflies = [
+        { x: 350, y: 248, vx: 0.28, vy: -0.1, s: 0.72, p: 0.4, life: Infinity },
+        { x: 486, y: 292, vx: -0.22, vy: -0.08, s: 0.58, p: 2.1, life: Infinity },
+        { x: 626, y: 256, vx: -0.32, vy: -0.12, s: 0.68, p: 4.0, life: Infinity }
+      ];
+
+      function spawnSceneButterflies(x, y, count = 6) {
+        for (let i = 0; i < count; i++) {
+          sceneButterflies.push({
+            x: x + (Math.random() - 0.5) * 44,
+            y: y + (Math.random() - 0.5) * 28,
+            vx: (Math.random() - 0.5) * 1.4,
+            vy: -0.55 - Math.random() * 0.9,
+            s: 0.48 + Math.random() * 0.42,
+            p: Math.random() * Math.PI * 2,
+            life: 1
+          });
+        }
+      }
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * (W / rect.width);
+        const y = (e.clientY - rect.top) * (H / rect.height);
+        spawnSceneButterflies(x, y, 7);
+      });
+
+      const slider = $('sunsetSlider');
+      function updateSunsetLabel() {
+        const v = Number(slider.value);
+        sunsetVal = v / 100;
+        $('sunsetLabel').textContent = v < 34 ? 'Sore Emas' : v < 72 ? 'Senja Utama' : 'Senja Ungu';
+      }
+      slider.addEventListener('input', updateSunsetLabel);
+      updateSunsetLabel();
+
+      $('toggleHatBtn').addEventListener('click', () => {
+        hasHat = !hasHat;
+        $('toggleHatBtn').textContent = hasHat ? 'Lepas Topi Ciel' : 'Pakai Topi Ciel';
+      });
+
+      $('toggleWaveBtn').addEventListener('click', () => {
+        isWaving = !isWaving;
+        $('toggleWaveBtn').textContent = isWaving ? 'Turunkan Tangan' : 'Lambaikan Tangan';
+      });
+
+      $('spawnButterfliesBtn').addEventListener('click', () => {
+        spawnSceneButterflies(W * 0.5, 290, 9);
+      });
+
+      $('downloadPngBtn').addEventListener('click', () => {
+        drawSunsetFrame(performance.now() * 0.001);
+        const link = document.createElement('a');
+        const safeName = profile.recipient.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        link.download = `${safeName}-${profile.age}-senja.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Gambar kenangan berhasil disimpan!');
+      });
+
+      /* ================= GAMBAR KARAKTER CIEL PHANTOMHIVE ================= */
+      // Proporsi remaja awal (~13 tahun), duduk 3/4 lembut di sisi kiri bangku (cx = 426)
+      function drawCielPhantomhive(ctx, t) {
+        const cx = 426;
+        const breathe = Math.sin(t * 1.45) * 1.1;
+        const sway = Math.sin(t * 1.15) * 2.2;
+
+        ctx.save();
+        ctx.translate(cx, breathe);
+
+        // Pita hitam panjang di belakang rambut / topi (sesuai referensi)
+        ctx.strokeStyle = '#141b28';
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-19, 272);
+        ctx.quadraticCurveTo(-30 + sway * 0.5, 287, -28 + sway, 304);
+        ctx.moveTo(-16, 274);
+        ctx.quadraticCurveTo(-24 + sway * 0.4, 291, -21 + sway * 0.85, 308);
+        ctx.stroke();
+
+        // Ujung jas belakang (tailcoat) jatuh di belakang bangku
+        ctx.fillStyle = '#141b27';
+        ctx.beginPath();
+        ctx.moveTo(-22, 344);
+        ctx.lineTo(-34, 386);
+        ctx.lineTo(-10, 383);
+        ctx.lineTo(-6, 355);
+        ctx.closePath();
+        ctx.fill();
+        // Lapisan ruffle putih di bawah tailcoat
+        ctx.fillStyle = '#dce6f0';
+        ctx.beginPath();
+        ctx.moveTo(-30, 382);
+        ctx.quadraticCurveTo(-20, 390, -10, 381);
+        ctx.lineTo(-12, 373);
+        ctx.lineTo(-27, 374);
+        ctx.closePath();
+        ctx.fill();
+
+        // Kaki duduk (celana hitam ramping + sepatu boots Victorian)
+        ctx.fillStyle = '#121822';
+        // Paha kiri & kanan ke depan
+        rRect(ctx, -18, 362, 16, 22, 6); ctx.fill();
+        rRect(ctx, -1, 362, 17, 22, 6); ctx.fill();
+        // Betis tergantung turun
+        rRect(ctx, -16, 376, 13, 36, 4); ctx.fill();
+        rRect(ctx, 2, 376, 13, 36, 4); ctx.fill();
+        // Aksen kancing perak kecil samping celana
+        ctx.fillStyle = '#9aaec2';
+        for (const ky of [388, 395, 402]) {
+          ctx.beginPath(); ctx.arc(-13, ky, 1.3, 0, Math.PI * 2); ctx.fill();
+        }
+        // Sepatu boots hitam mengilap
+        ctx.fillStyle = '#0d111a';
+        rRect(ctx, -19, 408, 18, 11, 4); ctx.fill();
+        rRect(ctx, 1, 408, 19, 11, 4); ctx.fill();
+        ctx.fillStyle = 'rgba(255, 210, 155, 0.25)';
+        ctx.fillRect(-16, 410, 11, 2);
+        ctx.fillRect(4, 410, 12, 2);
+
+        // Badan jas Victorian biru-hitam ramping (proporsi ~13 tahun)
+        ctx.fillStyle = '#151f30';
+        ctx.beginPath();
+        ctx.moveTo(-21, 314);
+        ctx.quadraticCurveTo(0, 307, 22, 314);
+        ctx.lineTo(19, 364);
+        ctx.quadraticCurveTo(0, 369, -19, 364);
+        ctx.closePath();
+        ctx.fill();
+        // Rim light senja hangat di tepi bahu
+        ctx.strokeStyle = 'rgba(255, 196, 136, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-21, 315);
+        ctx.quadraticCurveTo(0, 307, 22, 315);
+        ctx.stroke();
+
+        // Aksen silang pita biru (lacing) & kerah dada
+        ctx.strokeStyle = '#2e7cb5';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-5, 326); ctx.lineTo(6, 333);
+        ctx.moveTo(6, 326); ctx.lineTo(-5, 333);
+        ctx.moveTo(-5, 337); ctx.lineTo(6, 344);
+        ctx.moveTo(6, 337); ctx.lineTo(-5, 344);
+        ctx.stroke();
+        // Pita biru simpul di leher/dada
+        ctx.fillStyle = '#2169a3';
+        ctx.beginPath();
+        ctx.moveTo(0, 318);
+        ctx.lineTo(-9, 323); ctx.lineTo(-7, 328); ctx.lineTo(0, 322);
+        ctx.lineTo(7, 328); ctx.lineTo(9, 323);
+        ctx.closePath();
+        ctx.fill();
+        // Ruffle putih di pinggang/dada bawah
+        ctx.fillStyle = '#eef4fa';
+        ctx.beginPath();
+        ctx.arc(0, 314, 7, 0, Math.PI);
+        ctx.fill();
+
+        // Kerah tinggi putih berenda (Victorian ruffle collar)
+        ctx.fillStyle = '#eef4f8';
+        ctx.beginPath();
+        ctx.moveTo(-12, 307);
+        for (let i = 0; i <= 6; i++) {
+          const rx = -12 + i * 4;
+          const ry = i % 2 === 0 ? 313 : 304;
+          ctx.lineTo(rx, ry);
+        }
+        ctx.lineTo(12, 316);
+        ctx.lineTo(-12, 316);
+        ctx.closePath();
+        ctx.fill();
+
+        // Lengan kiri (sisi viewer kiri, memegang lembut tepi topi atau duduk rapi)
+        ctx.fillStyle = '#141d2d';
+        ctx.beginPath();
+        ctx.moveTo(-19, 316);
+        ctx.quadraticCurveTo(-29, 337, -23, 358);
+        ctx.lineTo(-13, 356);
+        ctx.quadraticCurveTo(-17, 338, -11, 320);
+        ctx.closePath();
+        ctx.fill();
+        // Manset putih berenda & sarung tangan hitam
+        ctx.fillStyle = '#e8f0f7';
+        rRect(ctx, -25, 354, 13, 6, 2); ctx.fill();
+        ctx.fillStyle = '#10151f';
+        ctx.beginPath(); ctx.arc(-18, 364, 5.6, 0, Math.PI * 2); ctx.fill();
+
+        // Lengan kanan (sisi viewer kanan, bersandar santai di bangku arah tengah)
+        ctx.fillStyle = '#172337';
+        ctx.beginPath();
+        ctx.moveTo(19, 316);
+        ctx.quadraticCurveTo(30, 339, 28, 359);
+        ctx.lineTo(18, 360);
+        ctx.quadraticCurveTo(18, 342, 12, 322);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#e8f0f7';
+        rRect(ctx, 18, 356, 12, 6, 2); ctx.fill();
+        ctx.fillStyle = '#10151f';
+        ctx.beginPath(); ctx.arc(24, 365, 5.6, 0, Math.PI * 2); ctx.fill();
+
+        // Leher ramping
+        ctx.fillStyle = '#f5dfd5';
+        ctx.fillRect(-5, 297, 10, 12);
+
+        // Kepala (proporsi 13yo anime halus, 3/4 menghadap sedikit ke kanan)
+        ctx.fillStyle = '#fae7dd';
+        ctx.beginPath();
+        ctx.ellipse(2, 279, 21, 23, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Dagu lembut
+        ctx.beginPath();
+        ctx.moveTo(-16, 287);
+        ctx.quadraticCurveTo(3, 307, 20, 286);
+        ctx.fill();
+        // Telinga kiri tipis
+        ctx.beginPath(); ctx.arc(-18, 282, 4.4, 0, Math.PI * 2); ctx.fill();
+        // Blush tipis hangat senja
+        ctx.fillStyle = 'rgba(240, 152, 146, 0.28)';
+        ctx.beginPath(); ctx.ellipse(12, 287, 5, 2.6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-5, 288, 4, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Tali eyepatch melintasi wajah
+        ctx.strokeStyle = '#171c26';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-17, 276); ctx.lineTo(19, 273);
+        ctx.moveTo(-14, 283); ctx.lineTo(3, 290);
+        ctx.stroke();
+
+        // Eyepatch hitam di mata kanan (sisi kiri viewer)
+        ctx.fillStyle = '#151a24';
+        ctx.beginPath();
+        ctx.ellipse(-6, 281, 7.6, 6.2, -0.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Mata kiri biru safir cerah khas Ciel
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.ellipse(11.5, 280.5, 6.5, 6.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        const eyeGrad = ctx.createRadialGradient(11.5, 280, 1, 11.5, 281, 6.2);
+        eyeGrad.addColorStop(0, '#5fd0ff');
+        eyeGrad.addColorStop(0.55, '#1979c2');
+        eyeGrad.addColorStop(1, '#0b2f59');
+        ctx.fillStyle = eyeGrad;
+        ctx.beginPath(); ctx.ellipse(12, 281, 5.2, 5.6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#071b33';
+        ctx.beginPath(); ctx.arc(12.2, 281, 2.3, 0, Math.PI * 2); ctx.fill();
+        // Kilau mata memantulkan senja
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(10.2, 278.5, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffdfb0';
+        ctx.beginPath(); ctx.arc(14, 283.4, 1.0, 0, Math.PI * 2); ctx.fill();
+        // Bulu mata atas tegas
+        ctx.strokeStyle = '#1c2433';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(5.2, 277.5);
+        ctx.quadraticCurveTo(11.5, 273.5, 18.2, 277.5);
+        ctx.stroke();
+
+        // Senyum tipis hangat & lembut
+        ctx.strokeStyle = '#9c6662';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(2, 293.5);
+        ctx.quadraticCurveTo(6.5, 296.2, 10.2, 293);
+        ctx.stroke();
+
+        // Rambut pendek biru-abu / slate-teal (utuh meski topi dilepas!)
+        const hairGrad = ctx.createLinearGradient(0, 248, 0, 290);
+        hairGrad.addColorStop(0, '#465e6e');
+        hairGrad.addColorStop(0.55, '#647f91');
+        hairGrad.addColorStop(1, '#364957');
+        ctx.fillStyle = hairGrad;
+        // Kubah rambut belakang & atas kepala
+        ctx.beginPath();
+        ctx.arc(0, 272, 24.5, Math.PI * 0.92, Math.PI * 2.08);
+        ctx.lineTo(24, 286);
+        ctx.quadraticCurveTo(21, 290, 18, 281);
+        ctx.quadraticCurveTo(13, 268, 4, 267);
+        ctx.lineTo(-17, 286);
+        ctx.lineTo(-24, 281);
+        ctx.closePath();
+        ctx.fill();
+        // Poni rapi membelah lembut di atas mata & eyepatch
+        ctx.beginPath();
+        ctx.moveTo(-22, 268);
+        ctx.quadraticCurveTo(-18, 282, -13, 288);
+        ctx.quadraticCurveTo(-10, 280, -8, 274);
+        ctx.quadraticCurveTo(-4, 283, -1, 287);
+        ctx.quadraticCurveTo(2, 278, 5, 273);
+        ctx.quadraticCurveTo(9, 278, 12, 277);
+        ctx.quadraticCurveTo(16, 273, 19, 284);
+        ctx.quadraticCurveTo(24, 277, 22, 266);
+        ctx.closePath();
+        ctx.fill();
+        // Highlight rambut dari cahaya senja
+        ctx.strokeStyle = 'rgba(205, 226, 238, 0.48)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(1, 269, 17, Math.PI * 1.18, Math.PI * 1.78);
+        ctx.stroke();
+
+        // Top Hat Victorian + Kupu-kupu biru (bisa dilepas-pasang!)
+        if (hasHat) {
+          ctx.save();
+          ctx.translate(-1, 256);
+          ctx.rotate(-0.08);
+          // Mahkota topi tinggi
+          const hatGrad = ctx.createLinearGradient(-22, -46, 22, 0);
+          hatGrad.addColorStop(0, '#131823');
+          hatGrad.addColorStop(0.55, '#252d3c');
+          hatGrad.addColorStop(1, '#10151f');
+          ctx.fillStyle = hatGrad;
+          ctx.beginPath();
+          ctx.moveTo(-21, 0);
+          ctx.lineTo(-26, -44);
+          ctx.quadraticCurveTo(0, -50, 26, -44);
+          ctx.lineTo(21, 0);
+          ctx.closePath();
+          ctx.fill();
+          // Rim emas/senja tipis di tepi atas topi
+          ctx.strokeStyle = 'rgba(255, 200, 140, 0.48)';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(-26, -44); ctx.quadraticCurveTo(0, -50, 26, -44);
+          ctx.stroke();
+          // Pita biru tua di pangkal topi
+          ctx.fillStyle = '#1b507c';
+          ctx.fillRect(-21.5, -10, 43, 8);
+          // Pinggiran (brim) topi melengkung pas di atas rambut
+          ctx.fillStyle = '#141a26';
+          ctx.beginPath();
+          ctx.ellipse(0, 1, 33, 6.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#334257';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          // Dua kupu-kupu biru-hitam bertengger di samping topi (seperti referensi!)
+          drawBlueButterfly(ctx, 18, -14, 0.68, t * 2.2, 0.35, 0.98);
+          drawBlueButterfly(ctx, 27, -23, 0.48, t * 2.7 + 1.1, 0.55, 0.95);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      /* ================= GAMBAR KARAKTER MINECRAFT RAZON ================= */
+      // Sesuai 3 foto referensi: hoodie hiu hitam bertelinga, gigi putih tepi tudung,
+      // rambut ungu gelap, mulut hiu merah diagonal, manset putih, celana robek, sepatu putih.
+      function drawMinecraftRazon(ctx, t) {
+        const mx = 540;
+        const bob = Math.sin(t * 1.45 + 0.8) * 1.0;
+
+        ctx.save();
+        ctx.translate(mx, bob);
+
+        // Fungsi bantu blok wajah 3D miring ke kiri (menghadap lembut ke arah Ciel)
+        const d = 8; // ketebalan kedalaman 3D kanan-atas
+
+        // ---- KAKI DUDUK (voxel 3D menjulur ke depan & turun dari bangku) ----
+        // Paha di atas bangku (2 blok berdampingan)
+        ctx.fillStyle = '#2b2d33';
+        ctx.fillRect(-20, 355, 19, 17);
+        ctx.fillRect(1, 355, 19, 17);
+        // Sisi samping kanan paha (3D)
+        ctx.fillStyle = '#1b1d21';
+        ctx.beginPath(); ctx.moveTo(20, 355); ctx.lineTo(20 + d, 351); ctx.lineTo(20 + d, 368); ctx.lineTo(20, 372); ctx.closePath(); ctx.fill();
+
+        // Betis turun ke bawah (celana robek gelap)
+        ctx.fillStyle = '#23252a';
+        ctx.fillRect(-20, 372, 19, 36);
+        ctx.fillRect(1, 372, 19, 36);
+        // Sisi samping 3D kanan betis
+        ctx.fillStyle = '#17191d';
+        ctx.beginPath(); ctx.moveTo(20, 372); ctx.lineTo(20 + d, 368); ctx.lineTo(20 + d, 404); ctx.lineTo(20, 408); ctx.closePath(); ctx.fill();
+        // Detail robekan kulit peach (sesuai referensi!)
+        ctx.fillStyle = '#f2c5b5';
+        ctx.fillRect(-15, 378, 10, 5); // robekan kanan-atas
+        ctx.fillRect(7, 372, 6, 6);    // robekan kiri-atas kecil
+        // Tambalan abu-abu gelap di betis kanan bawah (viewer right)
+        ctx.fillStyle = '#5c6066';
+        ctx.fillRect(1, 395, 19, 11);
+        ctx.fillStyle = '#484b52';
+        ctx.beginPath(); ctx.moveTo(20, 395); ctx.lineTo(20 + d, 391); ctx.lineTo(20 + d, 402); ctx.lineTo(20, 406); ctx.closePath(); ctx.fill();
+        // Garis gelap celah di antara dua kaki
+        ctx.fillStyle = '#121317';
+        ctx.fillRect(-1, 356, 2, 54);
+
+        // Sepatu kets putih chunky (sesuai referensi)
+        ctx.fillStyle = '#f3f5f8';
+        ctx.fillRect(-21, 406, 20, 11);
+        ctx.fillRect(1, 406, 20, 11);
+        ctx.fillStyle = '#cfd4dc'; // sol bawah
+        ctx.fillRect(-21, 415, 20, 3.5);
+        ctx.fillRect(1, 415, 20, 3.5);
+        // Sisi 3D sepatu
+        ctx.fillStyle = '#dce0e6';
+        ctx.beginPath(); ctx.moveTo(21, 406); ctx.lineTo(21 + d, 402); ctx.lineTo(21 + d, 414); ctx.lineTo(21, 417); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#b4bac4';
+        ctx.beginPath(); ctx.moveTo(21, 415); ctx.lineTo(21 + d, 411); ctx.lineTo(21 + d, 414.5); ctx.lineTo(21, 418.5); ctx.closePath(); ctx.fill();
+
+        // ---- TORSO HOODIE HIU HITAM ----
+        // Sisi kanan 3D torso
+        ctx.fillStyle = '#15171b';
+        ctx.beginPath(); ctx.moveTo(21, 300); ctx.lineTo(21 + d, 296); ctx.lineTo(21 + d, 353); ctx.lineTo(21, 357); ctx.closePath(); ctx.fill();
+        // Depan torso
+        ctx.fillStyle = '#202227';
+        ctx.fillRect(-21, 300, 42, 57);
+        // Hem kaus putih mencuat di bagian bawah hoodie
+        ctx.fillStyle = '#f3f5f8';
+        ctx.fillRect(-21, 351, 42, 7);
+        // Garis leher hoodie & 2 tali abu-abu
+        ctx.fillStyle = '#edf0f5';
+        ctx.fillRect(-9, 300, 18, 5);
+        ctx.fillStyle = '#6c7078';
+        ctx.fillRect(-10, 305, 3, 18);
+        ctx.fillRect(7, 305, 3, 16);
+
+        // Motif MULUT HIU MERAH DIAGONAL khas di dada (sesuai 276_2/278_2/279_2!)
+        ctx.fillStyle = '#b55d5b';
+        ctx.beginPath();
+        ctx.moveTo(-14, 336);
+        ctx.lineTo(14, 320);
+        ctx.lineTo(16, 344);
+        ctx.lineTo(-10, 344);
+        ctx.closePath();
+        ctx.fill();
+        // Deretan gigi putih piksel
+        ctx.fillStyle = '#f5f6f8';
+        // Ujung kiri & diagonal atas
+        ctx.fillRect(-14, 333, 4, 4);
+        ctx.fillRect(-5, 328, 4, 4);
+        ctx.fillRect(4, 323, 4, 4);
+        ctx.fillRect(11, 319, 4, 4);
+        // Baris bawah gigi
+        ctx.fillRect(-6, 340, 4, 4);
+        ctx.fillRect(2, 340, 4, 4);
+        ctx.fillRect(10, 340, 4, 4);
+
+        // ---- LENGAN KIRI (sisi viewer kiri, dekat Ciel, bersandar manis di bangku) ----
+        ctx.fillStyle = '#23252b';
+        ctx.fillRect(-34, 301, 13, 47);
+        // Manset putih tebal & tangan peach
+        ctx.fillStyle = '#f2f4f7';
+        ctx.fillRect(-35, 343, 15, 9);
+        ctx.fillStyle = '#f2c5b5';
+        ctx.fillRect(-31, 352, 7, 5);
+
+        // ---- LENGAN KANAN (sisi viewer kanan, bisa melambai!) ----
+        ctx.save();
+        ctx.translate(21, 308);
+        if (isWaving) {
+          ctx.rotate(-2.25 + Math.sin(t * 6.5) * 0.28);
+        } else {
+          ctx.rotate(-0.08 + Math.sin(t * 1.45) * 0.03);
+        }
+        // Sisi 3D lengan kanan
+        ctx.fillStyle = '#17191d';
+        ctx.beginPath(); ctx.moveTo(13, -6); ctx.lineTo(13 + 6, -10); ctx.lineTo(13 + 6, 36); ctx.lineTo(13, 40); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#23252b';
+        ctx.fillRect(0, -6, 13, 46);
+        // Manset putih tebal
+        ctx.fillStyle = '#f2f4f7';
+        ctx.fillRect(-1, 35, 15, 9);
+        ctx.fillStyle = '#cfd4dc';
+        ctx.beginPath(); ctx.moveTo(14, 35); ctx.lineTo(20, 31); ctx.lineTo(20, 40); ctx.lineTo(14, 44); ctx.closePath(); ctx.fill();
+        // Tangan kulit peach
+        ctx.fillStyle = '#f2c5b5';
+        ctx.fillRect(3, 44, 7, 5);
+        ctx.restore();
+
+        // ---- KEPALA MINECRAFT (Hoodie Hiu Hitam + Gigi Putih + Rambut Ungu) ----
+        const hx = -27, hy = 248, hw = 54, hh = 52;
+        // Sisi kanan 3D & atas kepala
+        ctx.fillStyle = '#15171b';
+        ctx.beginPath(); ctx.moveTo(hx + hw, hy); ctx.lineTo(hx + hw + 10, hy - 6); ctx.lineTo(hx + hw + 10, hy + hh - 6); ctx.lineTo(hx + hw, hy + hh); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#2d3036';
+        ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + 10, hy - 6); ctx.lineTo(hx + hw + 10, hy - 6); ctx.lineTo(hx + hw, hy); ctx.closePath(); ctx.fill();
+        // Rim light senja hangat di atas tudung
+        ctx.strokeStyle = 'rgba(255, 198, 138, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(hx + 10, hy - 6); ctx.lineTo(hx + hw + 10, hy - 6); ctx.stroke();
+
+        // Dua telinga kotak hoodie hiu di atas kepala
+        ctx.fillStyle = '#23252b';
+        ctx.fillRect(hx + 4, hy - 10, 12, 11);
+        ctx.fillRect(hx + hw - 16, hy - 10, 12, 11);
+        ctx.fillStyle = '#33363e';
+        ctx.fillRect(hx + 6, hy - 8, 7, 4);
+        ctx.fillRect(hx + hw - 13, hy - 8, 7, 4);
+
+        // Wajah kulit peach dasar
+        ctx.fillStyle = '#f2c5b5';
+        ctx.fillRect(hx, hy, hw, hh);
+        // Pipi blush merah muda
+        ctx.fillStyle = '#e59d95';
+        ctx.fillRect(hx + 6, hy + 36, 12, 5);
+        ctx.fillRect(hx + hw - 18, hy + 36, 12, 5);
+        // Mata lembut keunguan/abu
+        ctx.fillStyle = '#736580';
+        ctx.fillRect(hx + 10, hy + 28, 10, 8);
+        ctx.fillRect(hx + hw - 20, hy + 28, 10, 8);
+        ctx.fillStyle = '#a095ad';
+        ctx.fillRect(hx + 10, hy + 32, 10, 4);
+        ctx.fillRect(hx + hw - 20, hy + 32, 10, 4);
+        // Mulut garis lembut
+        ctx.fillStyle = '#cf9e92';
+        ctx.fillRect(hx + 22, hy + 42, 10, 3);
+
+        // Rambut ungu gelap (dark purple bangs menutupi dahi atas mata)
+        ctx.fillStyle = '#3a2942';
+        ctx.fillRect(hx + 4, hy + 8, hw - 8, 19);
+        ctx.fillStyle = '#291c30';
+        ctx.fillRect(hx + 6, hy + 23, 8, 7);
+        ctx.fillRect(hx + 21, hy + 21, 12, 9);
+        ctx.fillRect(hx + hw - 14, hy + 23, 8, 7);
+        // Highlight rambut ungu halus
+        ctx.fillStyle = '#4e3959';
+        ctx.fillRect(hx + 12, hy + 13, 10, 5);
+        ctx.fillRect(hx + 34, hy + 14, 8, 5);
+
+        // Lapisan tudung luar hiu hitam mengelilingi wajah
+        ctx.fillStyle = '#1e2025';
+        ctx.fillRect(hx, hy, hw, 8);          // atas
+        ctx.fillRect(hx, hy, 7, hh);          // kiri
+        ctx.fillRect(hx + hw - 7, hy, 7, hh); // kanan
+        ctx.fillRect(hx, hy + hh - 6, 12, 6); // dagu kiri
+        ctx.fillRect(hx + hw - 12, hy + hh - 6, 12, 6); // dagu kanan
+
+        // GIGI PUTIH zig-zag di tepi dalam bukaan tudung (sangat ikonik!)
+        ctx.fillStyle = '#f3f5f8';
+        ctx.fillRect(hx + 19, hy + 6, 16, 6); // gigi tengah atas
+        ctx.fillRect(hx + 7, hy + 8, 9, 6);   // gigi kiri atas
+        ctx.fillRect(hx + hw - 16, hy + 8, 9, 6); // gigi kanan atas
+        ctx.fillRect(hx + 4, hy + 13, 5, 16); // tepi putih kiri
+        ctx.fillRect(hx + hw - 9, hy + 13, 5, 16); // tepi putih kanan
+        ctx.fillRect(hx + 7, hy + hh - 7, 15, 7); // kerah putih bawah kiri
+        ctx.fillRect(hx + hw - 22, hy + hh - 7, 15, 7); // kerah putih bawah kanan
+
+        ctx.restore();
+      }
+
+      /* ================= RENDER UTAMA SUNSET ================= */
+      function drawSunsetFrame(t) {
+        const s = sunsetVal; // 0 = sore emas, 0.54 = senja utama, 1 = senja ungu malam
+
+        // 1. Gradien Langit Senja
+        const sky = ctx.createLinearGradient(0, 0, 0, HY + 10);
+        sky.addColorStop(0, lerpStops(['#2a588c', '#1e2952', '#0b1026'], s));
+        sky.addColorStop(0.42, lerpStops(['#5d84ab', '#523b6e', '#24234f'], s));
+        sky.addColorStop(0.75, lerpStops(['#eab07c', '#c96f68', '#683b6e'], s));
+        sky.addColorStop(1, lerpStops(['#ffe0a8', '#ffad69', '#bf6a6d'], s));
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, HY + 12);
+
+        // 2. Bintang muncul perlahan makin gelap
+        const starAlpha = Math.max(0, (s - 0.35) / 0.65);
+        if (starAlpha > 0.02) {
+          stars.forEach((st) => {
+            const tw = 0.45 + 0.55 * Math.sin(t * 2.2 + st.p);
+            ctx.fillStyle = `rgba(255, 248, 232, ${starAlpha * tw * 0.85})`;
+            ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+
+        // 3. Matahari Terbenam & Halo Cahaya Hangat
+        const sunX = W * 0.5;
+        const sunY = lerp(218, 366, s);
+        const sunHalo = ctx.createRadialGradient(sunX, sunY, 16, sunX, sunY, 240);
+        sunHalo.addColorStop(0, 'rgba(255, 238, 190, 0.92)');
+        sunHalo.addColorStop(0.32, lerpStops(['rgba(255,204,132,0.52)', 'rgba(255,146,84,0.48)', 'rgba(218,104,112,0.34)'], s));
+        sunHalo.addColorStop(1, 'rgba(255, 140, 80, 0)');
+        ctx.fillStyle = sunHalo;
+        ctx.beginPath(); ctx.arc(sunX, sunY, 240, 0, Math.PI * 2); ctx.fill();
+
+        const sunDisk = ctx.createLinearGradient(sunX, sunY - 52, sunX, sunY + 52);
+        sunDisk.addColorStop(0, '#fff7dc');
+        sunDisk.addColorStop(1, lerpStops(['#ffd07a', '#ff925c', '#e8686f'], s));
+        ctx.fillStyle = sunDisk;
+        ctx.beginPath(); ctx.arc(sunX, sunY, 52, 0, Math.PI * 2); ctx.fill();
+
+        // 4. Awan senja bertepi emas-coral
+        clouds.forEach((c) => {
+          const cx = ((c.x + t * c.sp * 16) % (W + c.w * 2)) - c.w;
+          ctx.save();
+          ctx.fillStyle = lerpStops(['rgba(255,232,202,0.42)', 'rgba(255,176,136,0.36)', 'rgba(164,104,148,0.28)'], s);
+          ctx.beginPath();
+          ctx.ellipse(cx, c.y, c.w * 0.45, c.h * 0.56, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx - c.w * 0.25, c.y + 6, c.w * 0.28, c.h * 0.42, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx + c.w * 0.26, c.y + 5, c.w * 0.3, c.h * 0.44, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // 5. Pegunungan berlapis di kejauhan
+        ctx.fillStyle = lerpStops(['#6a6f94', '#50426a', '#262447'], s);
+        ctx.beginPath();
+        ctx.moveTo(0, HY);
+        ctx.lineTo(130, 272); ctx.lineTo(255, 310); ctx.lineTo(380, 258);
+        ctx.lineTo(480, 296); ctx.lineTo(610, 250); ctx.lineTo(760, 304);
+        ctx.lineTo(885, 266); ctx.lineTo(W, 292); ctx.lineTo(W, HY + 4); ctx.lineTo(0, HY + 4);
+        ctx.closePath();
+        ctx.fill();
+
+        // 6. Danau tenang memantulkan senja
+        const water = ctx.createLinearGradient(0, HY, 0, 424);
+        water.addColorStop(0, lerpStops(['#f3bc87', '#d87d68', '#683b64'], s));
+        water.addColorStop(0.55, lerpStops(['#646e99', '#493c69', '#252144'], s));
+        water.addColorStop(1, '#1b1d36');
+        ctx.fillStyle = water;
+        ctx.fillRect(0, HY, W, 92);
+
+        // Pantulan cahaya matahari berkilau di air
+        const maxReflW = lerp(110, 62, s);
+        for (let i = 0; i < 16; i++) {
+          const ry = HY + 5 + i * 4.7;
+          const rw = (maxReflW - i * 2.2) + Math.sin(t * 2.6 + i * 0.9) * 14;
+          const alpha = (0.48 - i * 0.022) * (1 - s * 0.3);
+          ctx.fillStyle = `rgba(255, 222, 168, ${Math.max(0.05, alpha)})`;
+          ctx.fillRect(sunX - rw * 0.5, ry, rw, 2.5);
+        }
+
+        // 7. Bukit rumput depan tempat bangku berdiri
+        const hill = ctx.createLinearGradient(0, 384, 0, H);
+        hill.addColorStop(0, lerpStops(['#3a4d3f', '#2c2f42', '#17192b'], s));
+        hill.addColorStop(0.45, lerpStops(['#1f2c2a', '#181e30', '#0e1120'], s));
+        hill.addColorStop(1, '#090c17');
+        ctx.fillStyle = hill;
+        ctx.beginPath();
+        ctx.moveTo(0, 412);
+        ctx.quadraticCurveTo(W * 0.5, 376, W, 414);
+        ctx.lineTo(W, H); ctx.lineTo(0, H);
+        ctx.closePath();
+        ctx.fill();
+        // Rim cahaya emas hangat menyapu puncak bukit
+        ctx.strokeStyle = lerpStops(['rgba(255,212,148,0.5)', 'rgba(255,156,102,0.42)', 'rgba(186,104,132,0.28)'], s);
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(0, 412);
+        ctx.quadraticCurveTo(W * 0.5, 376, W, 414);
+        ctx.stroke();
+
+        // Bayangan halus bangku di rumput
+        ctx.fillStyle = 'rgba(5, 8, 16, 0.42)';
+        ctx.beginPath();
+        ctx.ellipse(480, 424, 152, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 8. Bangku Kayu & Besi Klasik (di belakang karakter)
+        ctx.fillStyle = '#3c2a24';
+        ctx.fillRect(344, 336, 272, 12); // papan sandaran atas
+        ctx.fillRect(344, 353, 272, 12); // papan sandaran bawah
+        // Sorotan emas tipis di tepi atas papan
+        ctx.fillStyle = 'rgba(255, 198, 136, 0.34)';
+        ctx.fillRect(344, 336, 272, 2.2);
+        ctx.fillRect(344, 353, 272, 1.8);
+        // Tiang besi hitam sandaran
+        ctx.fillStyle = '#141822';
+        ctx.fillRect(352, 330, 8, 92);
+        ctx.fillRect(600, 330, 8, 92);
+        // Dudukan bangku
+        ctx.fillStyle = '#4a332b';
+        rRect(ctx, 336, 371, 288, 12, 3); ctx.fill();
+        ctx.fillStyle = 'rgba(255, 200, 140, 0.25)';
+        ctx.fillRect(338, 371, 284, 2);
+        // Kaki depan besi
+        ctx.fillStyle = '#141822';
+        ctx.fillRect(350, 383, 8, 41);
+        ctx.fillRect(602, 383, 8, 41);
+        // Ornamen melengkung bawah
+        ctx.strokeStyle = '#1b202e';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(354, 405); ctx.lineTo(606, 405);
+        ctx.stroke();
+
+        // 9. DUA KARAKTER DUDUK BERDAMPINGAN (hanya Ciel Phantomhive & Minecraft Razon!)
+        drawCielPhantomhive(ctx, t);
+        drawMinecraftRazon(ctx, t);
+
+        // Bunga kecil putih & biru lembut di rerumputan depan
+        const flowers = [180, 224, 268, 314, 650, 694, 742, 796];
+        flowers.forEach((fx, idx) => {
+          const fy = 426 + (idx % 3) * 14;
+          ctx.fillStyle = idx % 2 === 0 ? '#7fd3ff' : '#ffe2b8';
+          ctx.beginPath(); ctx.arc(fx, fy, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#253b31';
+          ctx.fillRect(fx - 0.8, fy + 2, 1.6, 8);
+        });
+
+        // 10. Kunang-kunang senja hangat
+        fireflies.forEach((f) => {
+          const fy = f.y + Math.sin(t * 1.4 + f.p) * 9;
+          const fx = f.x + Math.cos(t * 0.9 + f.p) * 8;
+          const al = (0.35 + 0.65 * Math.sin(t * 2.4 + f.p)) * (0.4 + s * 0.55);
+          ctx.fillStyle = `rgba(255, 228, 152, ${al})`;
+          ctx.beginPath(); ctx.arc(fx, fy, f.r, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // 11. Kupu-kupu biru terbang melintasi langit senja
+        for (let i = sceneButterflies.length - 1; i >= 0; i--) {
+          const b = sceneButterflies[i];
+          b.x += b.vx;
+          b.y += b.vy + Math.sin(t * 2.2 + b.p) * 0.35;
+          b.p += 0.08;
+          if (b.life !== Infinity) {
+            b.life -= 0.0045;
+            if (b.life <= 0) { sceneButterflies.splice(i, 1); continue; }
+          } else {
+            if (b.x < -30) b.x = W + 24;
+            if (b.x > W + 30) b.x = -24;
+            if (b.y < 70 || b.y > 370) b.vy *= -1;
+          }
+          drawBlueButterfly(ctx, b.x, b.y, b.s, t * 7.5 + b.p, b.vx * 0.3, Math.min(1, b.life));
+        }
+
+        // 12. Teks kenangan elegan di sudut atas kanvas (ikut tersimpan saat unduh PNG)
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(255, 244, 220, 0.92)';
+        ctx.font = '600 20px "Cinzel", Georgia, serif';
+        ctx.shadowColor = 'rgba(10, 12, 24, 0.65)';
+        ctx.shadowBlur = 10;
+        ctx.fillText(`Selamat Ulang Tahun ke-${profile.age}, ${profile.recipient}`, W * 0.5, 42);
+        ctx.font = 'italic 16px "Cormorant Garamond", Georgia, serif';
+        ctx.fillStyle = 'rgba(255, 224, 186, 0.88)';
+        ctx.fillText(`${profile.date}  ·  From ${profile.sender}`, W * 0.5, 66);
+        ctx.restore();
+      }
+
+      /* ================= LOOP ANIMASI ================= */
+      function loop(ms) {
+        const t = ms * 0.001;
+
+        // Ambient particles & butterflies
+        ambCtx.clearRect(0, 0, ambW, ambH);
+        for (let i = ambFlies.length - 1; i >= 0; i--) {
+          const p = ambFlies[i];
+          p.x += p.vx + Math.sin(t + p.phase) * 0.25;
+          p.y += p.vy;
+          if (p.burst) {
+            p.life -= 0.009;
+            if (p.life <= 0) { ambFlies.splice(i, 1); continue; }
+          } else {
+            if (p.y < -30) { p.y = ambH + 20; p.x = Math.random() * ambW; }
+            if (p.x < -30) p.x = ambW + 20;
+            if (p.x > ambW + 30) p.x = -20;
+          }
+          const alpha = p.burst ? p.life : 0.42;
+          if (p.isButter) {
+            drawBlueButterfly(ambCtx, p.x, p.y, p.s, t * 5.2 + p.phase, p.vx * 0.25, alpha);
+          } else {
+            ambCtx.fillStyle = `rgba(145, 212, 255, ${alpha * 0.65})`;
+            ambCtx.beginPath(); ambCtx.arc(p.x, p.y, 1.8 * p.s * 1.4, 0, Math.PI * 2); ambCtx.fill();
+          }
+        }
+
+        drawSunsetFrame(t);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
